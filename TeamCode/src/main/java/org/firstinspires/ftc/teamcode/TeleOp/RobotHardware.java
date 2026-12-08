@@ -31,8 +31,10 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.tel
 
 import android.util.Size;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -275,6 +277,17 @@ public class RobotHardware  {
 
     private final OpMode myOpMode;
 
+    final double INCREMENT   = 0.01;     // amount to slew servo each CYCLE_MS cycle
+    final int    CYCLE_MS    =   50;     // period of each cycle
+    final double MAX_POS     =  1.0;     // Maximum rotational position
+    final double MIN_POS     =  0.0;
+
+    // Minimum rotational position
+
+    // Define class members
+    Servo   servo;
+    double  position = (MAX_POS - MIN_POS) / 2; // Start at halfway position
+    boolean rampUp = true;
 
 
     /**
@@ -349,6 +362,9 @@ public class RobotHardware  {
         rightDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_right");
         leftDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_left");
         auxDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_aux");
+
+        //Servo Motor
+        servo = myOpMode.hardwareMap.get(Servo.class, "left_hand");
 
 
         // Reset the encoder values
@@ -1865,4 +1881,60 @@ public class RobotHardware  {
 
     }
 
+    /**
+     * Controls servo motion smoothly (sweeps back and forth) when called repeatedly in loop.
+     */
+    public void friedSoySauce() {
+        if (servo == null) return;
+
+        if (rampUp) {
+            position += INCREMENT;
+            if (position >= MAX_POS) {
+                position = MAX_POS;
+                rampUp = false;
+            }
+        } else {
+            position -= INCREMENT;
+            if (position <= MIN_POS) {
+                position = MIN_POS;
+                rampUp = true;
+            }
+        }
+        servo.setPosition(position);
+    }
+
+    /**
+     * Sets servo to maximum (ON) position.
+     */
+    public void friedSoySauceOn() {
+        if (servo != null) {
+            position = MAX_POS;
+            servo.setPosition(position);
+        }
+    }
+
+    /**
+     * Sets servo to minimum (OFF) position.
+     */
+    public void friedSoySauceOff() {
+        if (servo != null) {
+            position = MIN_POS;
+            servo.setPosition(position);
+        }
+    }
+
+    /**
+     * Toggles servo position between MAX (ON) and MIN (OFF).
+     */
+    public void toggleFriedSoySauce() {
+        if (servo != null) {
+            if (position >= MAX_POS) {
+                friedSoySauceOff();
+            } else {
+                friedSoySauceOn();
+            }
+        }
+    }
+
 }
+
