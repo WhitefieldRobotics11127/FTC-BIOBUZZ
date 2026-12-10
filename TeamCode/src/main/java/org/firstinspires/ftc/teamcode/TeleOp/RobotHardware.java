@@ -316,7 +316,7 @@ public class RobotHardware  {
         rightBackDrive = myOpMode.hardwareMap.get(DcMotorEx.class, "rightback_drive");
 
         // Set the direction, braking, and run mode for each motor
-        leftFrontDrive.setDirection(DcMotorEx.Direction.FORWARD); // based on which way the motor is mounted
+        leftFrontDrive.setDirection(DcMotorEx.Direction.REVERSE); // based on which way the motor is mounted
         leftFrontDrive.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE); // don't allow overrun
         leftFrontDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER); // increased accuracy and balance from controls
 
@@ -378,7 +378,7 @@ public class RobotHardware  {
         // Define launcher hardware instance variables
         //
         // Define launcher hardware instance variables
-        // NOTE: The sizzleMotor, rightLauncherMotor, and steakMotor use Use the same hardware
+        // NOTE: The sizzleMotor, rightLauncherMotor, a]nd steakMotor use Use the same hardware
         // mappings as the auxiliary odometry encoder, right odometry encoder, and left odometry,
         // respectively.
         sizzleMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_aux");
