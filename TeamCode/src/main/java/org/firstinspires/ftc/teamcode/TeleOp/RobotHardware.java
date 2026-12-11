@@ -1172,7 +1172,7 @@ public class RobotHardware  {
         double rightPower = rightLauncherPIDF.updateVelocity(targetRPM*350, rightLauncherRPM*10, launcherDt);
 
         // Cranking up leftLauncherMotor to absolute maximum power (1.0 = 100% max potential)
-        leftLauncherMotor.setPower(.5);
+        leftLauncherMotor.setPower(.8);
     }
 
     public void shootOff() {  // turns off the shooter
