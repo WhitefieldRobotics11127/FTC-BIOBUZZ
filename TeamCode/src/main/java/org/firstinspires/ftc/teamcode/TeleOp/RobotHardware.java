@@ -364,7 +364,6 @@ public class RobotHardware  {
         auxDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "port0_aux");
 
         //Servo Motor
-        servo = myOpMode.hardwareMap.get(Servo.class, "left_hand");
 
 
         // Reset the encoder values
