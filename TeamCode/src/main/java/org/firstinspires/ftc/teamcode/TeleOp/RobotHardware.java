@@ -359,9 +359,9 @@ public class RobotHardware  {
         rightBackDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         // Define odometry encoder hardware instance variables
-        rightDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_right");
-        leftDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_left");
-        auxDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_aux");
+        rightDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "port2_right");
+        leftDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "port1_left");
+        auxDeadwheelEncoder = myOpMode.hardwareMap.get(DcMotorEx.class, "port0_aux");
 
         //Servo Motor
         servo = myOpMode.hardwareMap.get(Servo.class, "left_hand");
@@ -381,9 +381,9 @@ public class RobotHardware  {
         // NOTE: The sizzleMotor, rightLauncherMotor, a]nd steakMotor use Use the same hardware
         // mappings as the auxiliary odometry encoder, right odometry encoder, and left odometry,
         // respectively.
-        sizzleMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_aux");
-        sizzleMotor2 =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_aux_2"); // Port 0
-        leftLauncherMotor = myOpMode.hardwareMap.get(DcMotorEx.class, "left_launcher_motor"); //Port 2
+        sizzleMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "port0_aux");
+        sizzleMotor2 =  myOpMode.hardwareMap.get(DcMotorEx.class, "port1_left"); // Port 0
+        leftLauncherMotor = myOpMode.hardwareMap.get(DcMotorEx.class, "port2_right"); //Port 2
         steakMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_left"); // Port 3
 
 
