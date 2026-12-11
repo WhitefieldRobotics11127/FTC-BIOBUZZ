@@ -165,13 +165,13 @@ public class TeleopOpMode extends OpMode
 
             // Move the robot in the direction of the d-pad button pressed at 1/2 precision speed
             if (gamepad1.dpad_up && !lastGamepad1.dpad_up) {
-                robot.move(1, 0, 0, evanButton * 0.5);
+                robot.move(1, 0, 0, evanButton * 1);
             } else if (gamepad1.dpad_down && !lastGamepad1.dpad_down) {
-                robot.move(-1, 0, 0, evanButton * 0.5);
+                robot.move(-1, 0, 0, evanButton * 1);
             } else if (gamepad1.dpad_left && !lastGamepad1.dpad_left) {
-                robot.move(0, 1, 0, evanButton * 0.5);
+                robot.move(0, 1, 0, evanButton * 1);
             } else if (gamepad1.dpad_right && !lastGamepad1.dpad_right) {
-                robot.move(0, -1, 0, evanButton * 0.5);
+                robot.move(0, -1, 0, evanButton * 1);
             }
 
 
@@ -212,7 +212,7 @@ public class TeleopOpMode extends OpMode
             robot.shootOff();
 
         else if (gamepad2.xWasPressed())
-            robot.forwardSizzleSteak(1);
+            robot.reverseSizzleSteak(1);
         else if (gamepad2.xWasReleased())
             robot.sizzleSteakOff();
         else if (gamepad2.yWasPressed())

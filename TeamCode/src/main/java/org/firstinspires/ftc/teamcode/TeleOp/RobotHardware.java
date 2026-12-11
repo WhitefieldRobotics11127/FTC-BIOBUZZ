@@ -316,8 +316,7 @@ public class RobotHardware  {
         rightBackDrive = myOpMode.hardwareMap.get(DcMotorEx.class, "rightback_drive");
 
         // Set the direction, braking, and run mode for each motor
-        // Both LEFT motors must have the SAME direction; both RIGHT motors must have the SAME direction.
-        leftFrontDrive.setDirection(DcMotorEx.Direction.REVERSE);
+        leftFrontDrive.setDirection(DcMotorEx.Direction.FORWARD); // Flipped to FORWARD to match physical motor orientation
         leftFrontDrive.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         leftFrontDrive.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
