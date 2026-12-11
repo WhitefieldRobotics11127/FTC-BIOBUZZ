@@ -383,7 +383,7 @@ public class RobotHardware  {
         sizzleMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "port0_aux");
         sizzleMotor2 =  myOpMode.hardwareMap.get(DcMotorEx.class, "port1_left"); // Port 0
         leftLauncherMotor = myOpMode.hardwareMap.get(DcMotorEx.class, "port2_right"); //Port 2
-        steakMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoder_left"); // Port 3
+        steakMotor =  myOpMode.hardwareMap.get(DcMotorEx.class, "encoderleft"); // Port 3
 
 
         launcherTimer = new ElapsedTime();
